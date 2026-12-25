@@ -143,7 +143,7 @@
       <div class="site-foot-in">
         <p class="site-foot-brand"><svg class="mark" aria-hidden="true"><use href="#pleat"/></svg><b>糖包</b> <span>能工智人Average Individual</span></p>
         <nav class="site-foot-links" aria-label="更多">
-          <button type="button" data-connect aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>共创糖包</button>
+          <!-- <button type="button" data-connect aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>共创糖包</button> -->
           <a href="/about-site"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>关于本站</a>
           <a href="/privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>隐私与免责</a>
         </nav>
@@ -205,6 +205,7 @@
       </div>
     </div>
   </dialog>
+  <!--
   <button class="connect-tab" type="button" id="connect-tab" aria-haspopup="dialog" aria-controls="connect" aria-expanded="false">
     <span>共创糖包</span>
   </button>
@@ -223,6 +224,7 @@
       </div>
     </div>
   </dialog>
+  -->
   <script src="/assets/modal.js"></script>
   <script src="/assets/reports.js"></script>
   <script src="/assets/account.js"></script>
@@ -270,7 +272,7 @@
     }
 
     TangbaoModal.bind($("#apply"), closeApply);
-    TangbaoModal.bind($("#connect"), closeConnect);
+    // TangbaoModal.bind($("#connect"), closeConnect);
     let applyGeneration = 0;
     function closeApply() { applyGeneration++; TangbaoModal.close($("#apply")); }
     async function openApply() {
@@ -311,12 +313,13 @@
     });
 
     window.addEventListener("tb:logout", () => {
-      applyGeneration++; TangbaoModal.close($("#apply")); TangbaoModal.close($("#connect"));
+      applyGeneration++; TangbaoModal.close($("#apply")); // TangbaoModal.close($("#connect"));
       $("#apply-state-text").textContent = ""; $("#apply-reason").textContent = "";
       $("#apply-suffix").value = ""; $("#apply-email").value = ""; $("#apply-blurb").value = "";
       syncJoinButtons();
     });
 
+    /*
     function openConnect() {
       TangbaoModal.open($("#connect"));
       $("#connect-tab").setAttribute("aria-expanded", "true");
@@ -327,6 +330,7 @@
       TangbaoModal.close($("#connect"));
       $("#connect-tab").setAttribute("aria-expanded", "false");
     }
+    */
 
     document.querySelectorAll("[data-join]").forEach((button) => {
       button.addEventListener("click", () => {
@@ -337,6 +341,7 @@
         void openApply();
       });
     });
+    /*
     document.querySelectorAll("[data-connect]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
@@ -348,6 +353,7 @@
     $("#connect").addEventListener("click", (event) => {
       if (event.target === $("#connect")) closeConnect();
     });
+    */
     $("#apply-close").addEventListener("click", closeApply);
     $("#apply").addEventListener("click", (event) => {
       if (event.target === $("#apply")) closeApply();
@@ -391,16 +397,17 @@
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
       if (!$("#apply").hidden) closeApply();
-      if (!$("#connect").hidden) closeConnect();
+      // if (!$("#connect").hidden) closeConnect();
     });
     const params = new URLSearchParams(location.search);
     if (params.get("apply") === "1") {
       history.replaceState(null, "", location.pathname);
       void openApply();
-    } else if (params.get("connect") === "1") {
+    }
+    /* else if (params.get("connect") === "1") {
       history.replaceState(null, "", location.pathname);
       openConnect();
-    }
+    } */
 
     function setPresence(status) {
       const online = status.status === "online";
